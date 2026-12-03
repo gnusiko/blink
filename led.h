@@ -24,5 +24,6 @@ uint8_t Led_ReadState(const Led_t *led);
 uint8_t Led_IsWireOk(const Led_t *led);  // Проверка уровня сигнала
 
 void Led_Toggle(Led_t *led);
+void Led_BlinkPattern(Led_t *led, uint8_t count);
 
 #endif

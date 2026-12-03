@@ -4,15 +4,26 @@
 #include <util/delay.h>
 #include "led.h"
 #include "storage.h"
+#include "sysinfo.h"
 
 int main(void){
+  ResetReason_t reset_reason = Sysinfo_GetResetReason();
+  wdt_enable(WDTO_2S);
+
   Settings_t settings;
   Led_t first_led;
-  wdt_enable(WDTO_2S);
   GpioPin_t led_pin = {&DDRD, &PORTD, &PIND, PD0};
 
-  if(Led_Init(&first_led, led_pin) != 0)
+  if(Led_Init(&first_led, led_pin) != LED_OK)
     while(1);  // Будет перезагрузка wdt
+
+  if(reset_reason == RESET_WATCHDOG){
+    Led_BlinkPattern(&first_led, 5);
+  }
+  else if(reset_reason == RESET_BROWN_OUT){
+    Led_BlinkPattern(&first_led, 3);
+  }
+
   Storage_Read(&settings);
   Led_WriteState(&first_led, settings.led_state);
 

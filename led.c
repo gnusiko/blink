@@ -1,4 +1,7 @@
+#define F_CPU 8000000UL
 #include "led.h"
+#include <util/delay.h>
+#include <avr/wdt.h>
 
 LedError_t Led_Init(Led_t *led, GpioPin_t hw_pin){
   if(led == 0 || hw_pin.ddr == 0 || hw_pin.port == 0 || hw_pin.pin == 0){
@@ -45,4 +48,20 @@ uint8_t Led_IsWireOk(const Led_t *led){
 void Led_Toggle(Led_t *led){
   if(Led_ReadState(led))  Led_Off(led);
   else                    Led_On(led);
+}
+
+void Led_BlinkPattern(Led_t *led, uint8_t count){
+  if(led == 0)  return;
+
+  Led_Off(led);
+  _delay_ms(300);
+
+  for(uint8_t i = 0; i < count; i++){
+    Led_On(led);
+    _delay_ms(150);
+    Led_Off(led);
+    _delay_ms(150);
+    wdt_reset();
+  }
+  _delay_ms(500);
 }
