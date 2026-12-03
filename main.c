@@ -18,7 +18,7 @@ int main(void){
 
   while(1){
     _delay_ms(1000);
-    Led_Toggle(first_led);
+    Led_Toggle(&first_led);
     if(Led_IsWireOk(&first_led)){
       wdt_reset();
       settings.led_state = Led_ReadState(&first_led);

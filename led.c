@@ -26,17 +26,17 @@ void Led_Off(Led_t *led){
 }
 
 void Led_WriteState(Led_t *led, uint8_t state){
-  if(state)  LedOn(led);
-  else       LedOff(led);
+  if(state)  Led_On(led);
+  else       Led_Off(led);
 }
 
 uint8_t Led_ReadState(const Led_t *led){
-  if(led == 0)  return;
+  if(led == 0)  return 0;
   return (*(led->hw.port) & (1 << led->hw.bit)) ? 1 : 0;
 }
 
 uint8_t Led_IsWireOk(const Led_t *led){
-  if(led == 0) return;
+  if(led == 0) return 0;
   uint8_t expected = (*(led->hw.port) & (1 << led->hw.bit)) ? 1 : 0;
   uint8_t actual   = (*(led->hw.pin)  & (1 << led->hw.bit)) ? 1 : 0;
   return (expected == actual);
