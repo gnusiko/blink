@@ -10,11 +10,11 @@ void Storage_Write(const Settings_t *data){
   eeprom_update_block((const void *)data, (void *)&ee_settings, sizeof(Settings_t));
 }
 
-void Settings_Read(void *data){
+void Storage_Read(Settings_t *data){
   if(data == 0)  return;
 
   // Читаем структуру из eeprom
-  eeprom_read_block((void *)data, (const void *)ee_settings, sizeof(Settings_t));
+  eeprom_read_block((void *)data, (const void *)&ee_settings, sizeof(Settings_t));
 
   // Проверяем структуру на наличие мусора
   if(data->key != STORAGE_KEY){

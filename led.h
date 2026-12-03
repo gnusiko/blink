@@ -2,15 +2,27 @@
 #define LED_H
 
 #include <stdint.h>
+#include "gpio.h"
 
-void Led_Init(void);
-void Led_On(void);
-void Led_Off(void);
+typedef enum{
+    LED_OK = 0,
+    LED_ERR_NULL_PTR,
+    LED_ERR_BAD_PIN
+}LedError_t;
 
-void Led_WriteState(uint8_t state);
-uint8_t Led_ReadState(void);
-uint8_t Led_IsHardwareOk(void);  // Проверка уровня сигнала
+typedef struct {
+    GpioPin_t hw;
+}Led_t;
 
-void LedToggle(void);
+
+LedError_t Led_Init(Led_t *led, GpioPin_t hw_pin);
+void Led_On(Led_t *led);
+void Led_Off(Led_t *led);
+
+void Led_WriteState(Led_t *led, uint8_t state);
+uint8_t Led_ReadState(const Led_t *led);
+uint8_t Led_IsWireOk(const Led_t *led);  // Проверка уровня сигнала
+
+void LedToggle(Led_t *led);
 
 #endif
